@@ -1,0 +1,39 @@
+package com.pluralsight.loops;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Program {
+    public static void main(String[] args) {
+
+        // List of 10 people
+        List<Person> people = new ArrayList<>();
+        people.add(new Person("Ahmed", "Ali", 30));
+        people.add(new Person("Sara", "Khan", 17));
+        people.add(new Person("Omar", "Hassan", 25));
+        people.add(new Person("Anna", "Smith", 15));
+        people.add(new Person("Lina", "Brown", 42));
+        people.add(new Person("James", "Smith", 38));
+        people.add(new Person("Maria", "Garcia", 29));
+        people.add(new Person("David", "Brown", 51));
+        people.add(new Person("Fatima", "Noor", 22));
+        people.add(new Person("Daniel", "Lee", 19));
+
+        // Prompt the user to search by first or last name
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter a first or last name to search: ");
+        String search = input.nextLine().trim();
+
+        // Adding people whose name was a match to matches list
+        List<Person> matches = new ArrayList<>();
+        for (Person person : people) {
+            if (search.equalsIgnoreCase(person.getFirstName()) || search.equalsIgnoreCase(person.getLastName())) {
+                matches.add(person);
+                System.out.println(person.getFirstName() + " " + person.getLastName());
+            }
+        }
+
+
+    }
+}
