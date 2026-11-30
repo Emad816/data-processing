@@ -30,10 +30,43 @@ public class Program {
         for (Person person : people) {
             if (search.equalsIgnoreCase(person.getFirstName()) || search.equalsIgnoreCase(person.getLastName())) {
                 matches.add(person);
-                System.out.println(person.getFirstName() + " " + person.getLastName());
             }
         }
 
+        // Display the names of the people in the matches list
+        System.out.print("\nMatches:\n");
+        if (matches.isEmpty()) {
+            System.out.println("No one found with the name " + search);
+        } else {
+            for (Person match : matches) {
+                System.out.println(match.getFirstName() + " " + match.getLastName());
+            }
+        }
 
+        // Calculate the average, oldest, and youngest age
+        int totalAge = 0;
+        int oldestPersonAge =people.get(0).getAge();
+        int youngestPersonAge =people.get(0).getAge();
+
+        for (Person person : people) {
+
+            //Sum people age and store in total age
+            totalAge += person.getAge();
+
+            if (person.getAge() > oldestPersonAge) {
+                oldestPersonAge = person.getAge();
+            }
+
+            if (person.getAge() < youngestPersonAge) {
+                youngestPersonAge = person.getAge();
+            }
+        }
+         double averageAge = (double) totalAge / people.size();
+
+        // Display the results
+        System.out.println("===Age statistics===");
+        System.out.printf("Average age: %.1f\n", averageAge);
+        System.out.println("Oldest age: " + oldestPersonAge);
+        System.out.println("Youngest age: " + youngestPersonAge);
     }
 }
