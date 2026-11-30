@@ -34,7 +34,7 @@ public class Program {
         }
 
         // Display the names of the people in the matches list
-        System.out.print("\nMatches:\n");
+        System.out.println("\nMatches:");
         if (matches.isEmpty()) {
             System.out.println("No one found with the name " + search);
         } else {
@@ -45,12 +45,12 @@ public class Program {
 
         // Calculate the average, oldest, and youngest age
         int totalAge = 0;
-        int oldestPersonAge =people.get(0).getAge();
-        int youngestPersonAge =people.get(0).getAge();
+        int oldestPersonAge = people.get(0).getAge();
+        int youngestPersonAge = people.get(0).getAge();
 
         for (Person person : people) {
 
-            //Sum people age and store in total age
+            // Sum people age and store in total age
             totalAge += person.getAge();
 
             if (person.getAge() > oldestPersonAge) {
@@ -61,7 +61,7 @@ public class Program {
                 youngestPersonAge = person.getAge();
             }
         }
-         double averageAge = (double) totalAge / people.size();
+        double averageAge = (double) totalAge / people.size();
 
         // Display the results
         System.out.println("===Age statistics===");
