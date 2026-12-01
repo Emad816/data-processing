@@ -50,18 +50,18 @@ public class Program {
                 .average()
                 .orElse(0);
 
-        // Calculate oldest person
+        // Calculate the oldest person
         int oldestPersonAge = people.stream()
-                .reduce()
+                .mapToInt(Person::getAge)
+                .max()
+                .orElse(0);
 
 
-
-
-
-
-        int youngestPersonAge = people.get(0).getAge();
-
-
+        // Calculate the youngest person
+        int youngestPersonAge = people.stream()
+                .mapToInt(Person::getAge)
+                .min()
+                .orElse(0);
 
         // Display the results
         System.out.println("===Age statistics===");
