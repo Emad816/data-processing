@@ -44,25 +44,24 @@ public class Program {
             }
         }
 
-        // Calculate the average, oldest, and youngest age
-        int totalAge = 0;
-        int oldestPersonAge = people.get(0).getAge();
+        // Calculate the average age
+        double averageAge = people.stream()
+                .mapToInt(Person::getAge)
+                .average()
+                .orElse(0);
+
+        // Calculate oldest person
+        int oldestPersonAge = people.stream()
+                .reduce()
+
+
+
+
+
+
         int youngestPersonAge = people.get(0).getAge();
 
-        for (Person person : people) {
 
-            // Sum people age and store in total age
-            totalAge += person.getAge();
-
-            if (person.getAge() > oldestPersonAge) {
-                oldestPersonAge = person.getAge();
-            }
-
-            if (person.getAge() < youngestPersonAge) {
-                youngestPersonAge = person.getAge();
-            }
-        }
-        double averageAge = (double) totalAge / people.size();
 
         // Display the results
         System.out.println("===Age statistics===");
